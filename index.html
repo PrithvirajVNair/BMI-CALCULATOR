@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta property="og:image" content="https://bmicalcul4tor.netlify.app/images/bmi.png" />
+    <title>BMI Calculator</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="/images/bmi.png" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&family=Bebas+Neue&family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&family=Michroma&family=Mozilla+Text:wght@200..700&family=Outfit:wght@100..900&family=Smooch+Sans:wght@100..900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="cont rows home">
+        <div class="row w-100">
+            <div class="col-1"></div>
+            <div class="col-10 h-100 main-column">
+                <div class="column ">
+                    <div class="left">
+                        <h2 class="">BMI Calculator</h2>
+                        <div class="d-flex radio">
+                            <label class="radio1" style="color: #17a2b8 !important;"><input value="metric" name="system" type="radio" checked
+                                    onclick="imperial(0)">Metric (cm/kg)</label>
+                            <label class="radio1" style="color: #dc3545 !important;"><input value="imperial" name="system" type="radio"
+                                    onclick="imperial(1)" >Imperial (in/lb)</label>
+                        </div>
+                        <div class="d-flex">
+                            <div class="height labels me-5">
+                                <label for="height" class="fw-bold mb-4 label-gap">Height</label>
+                                <label for="weight" class="fw-bold">Weight</label>
+                            </div>
+                            <div class="weigth inputs">
+                                <input id="height" type="number" class="mb-4 label-gap">
+                                <input id="weight" type="number">
+                            </div>
+                        </div>
+                        <div class="weight mt-3">
+                            <button onclick="calcOut(weight.value,height.value)"
+                                class="btn btn-secondary button">Calculate</button>
+                        </div>
+                        <div id="radio-imperial">
+
+                        </div>
+                        <div id="message">
+
+                        </div>
+                    </div>
+                    <div class="right">
+                        <h2>Result</h2>
+                        <p class="mb-3">BMI = <span id="result">0</span> kg/m2 <span id="category"></span></p>
+                        <ul class="list pe-2">
+                            <p class="note">Note:</p>
+                            <li>Underweight: &lt 18.5</li>
+                            <li>Normal weight: 18.5 – 24.9</li>
+                            <li>Overweight: 25 – 29.9</li>
+                            <li>Obesity Class I: 30 – 34.9</li>
+                            <li>Obesity Class II: 35 – 39.9</li>
+                            <li>Obesity Class III (Severe/Morbid): ≥ 40</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+            <div class="col-1"></div>
+        </div>
+    </div>
+</body>
+<script src="main.js"></script>
+
+</html>
