@@ -10,17 +10,26 @@ const weight = document.getElementById("weight")
 
 var cm = 0
 var ci = 0
+
+// this function is for radio button
 function imperial(val) {
+    // when selected imperial in radio button
     if (val == 1) {
+        // when imperial is selected, this message will be visible under continue button
         radio.innerHTML = "Use inches only (feet not supported)."
         radio.style.color = "#ffc107"
 
+        // for not making 0.00 visible in input box
         if (height.value == "" || weight.value == "")
             return
 
+        // converting string to number
         let conHeight = parseFloat(height.value)
         let conWeight = parseFloat(weight.value)
+
+        // this if statement is done(with flag ci and cm) for not making conversion of itself. when imperial radio button is clicked multiple times
         if (ci == 0) {
+            // ci=1, so if radio button is clicked again, code below wont execute since if condition will not be satisfied
             ci = 1
             cm = 0
             conHeight *= 0.393701
@@ -29,15 +38,20 @@ function imperial(val) {
             weight.value = conWeight.toFixed(2)
         }
     }
+    // when selected metric in radio button
     else {
         radio.innerHTML = ""
 
+        // for not making 0.00 visible in input box
         if (height.value == "" || weight.value == "")
             return
-        
+
         let conHeight = height.value
         let conWeight = weight.value
+
+        // this if statement is done(with flag ci and cm) for not making conversion of itself. when metric radio button is clicked multiple times
         if (cm == 0) {
+            // cm=1, so if radio button is clicked again, code below wont execute since if condition will not be satisfied
             ci = 0
             cm = 1
             conHeight *= 2.54
@@ -47,9 +61,14 @@ function imperial(val) {
         }
     }
 }
+
+// this function is used for calculation for BMI
 function calcOut(weight, height) {
+    // initial value of BMI
     result.innerHTML = 0
+    // for showing category (normal,overweight,...) initially not visible since it is empty
     category.innerHTML = ""
+
     if (weight == "" || height == "") {
         msg.innerHTML = "⚠️ Please enter Weight or Height Before Continuing"
         msg.style.color = "#dc3545"
@@ -60,28 +79,38 @@ function calcOut(weight, height) {
         msg.style.color = "#dc3545"
         return
     }
+
+    // this 1 line of code below is for removing caution messages from above conditions if those issues are resolved
     msg.innerHTML = ""
     let bmi
+    // metric radio button is selected by default
     var system = "metric"
+    // this for loop is used for checking which radio button is active right now
     for (let i = 0; i < systemRadios.length; i++) {
         if (systemRadios[i].checked) {
             system = systemRadios[i].value;
             break;
         }
     }
+    // if the radio selected is metric, then following conditions and conversions are performed
     if (system == "metric") {
         height /= 100
         bmi = weight / (height ** 2)
         bmi = bmi.toFixed(2);
+        // bmi is the result, it will be now visible in website
         result.innerHTML = bmi
     }
+    // if the radio selected is imperial, then following conditions and conversions are performed
     else {
         height *= 0.0254
         weight *= 0.453592;
         bmi = weight / (height ** 2)
         bmi = bmi.toFixed(2);
+        // bmi is the result, it will be now visible in website
         result.innerHTML = bmi
     }
+
+    // the following if-else if statements are used for categorizing the result
     if (bmi < 18.5) {
         category.innerHTML = "(Underweight)"
         category.style.color = "#dc3545"
